@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本樂天火力全開！8%回饋無上限！ | MYDAY 買對</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  Design Decisions:
+  - Style: Takram (Japanese soft tech) + Build (luxury minimalism)
+  - Color: Warm neutrals (#F5F0EB beige base) with Rakuten red (#BF0000) accent + warm gold (#C8A96E)
+  - Typography: Noto Sans TC for Chinese, Inter for numbers — clean, modern, readable
+  - Master concept: "和の力" (Wa no Chikara — The Power of Japanese Harmony)
+  - Key visual trope: Overlapping translucent geometric shapes (washi paper inspired)
+  - The 8% badge is the hero element — oversized, floating, tactile
+  - Sections breathe with ~120px vertical rhythm
+  - Adding subtle micro-animations on scroll for cinematic feel
+*/
+
+/* === RESET & BASE === */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-cream: #F5F0EB;
+  --bg-white: #FFFFFF;
+  --bg-warm: #FAF7F3;
+  --bg-dark: #1A1816;
+  --text-primary: #1A1816;
+  --text-secondary: #6B6560;
+  --text-muted: #9C9590;
+  --accent-red: #BF0000;
+  --accent-red-light: #E83A3A;
+  --accent-gold: #C8A96E;
+  --accent-gold-light: #E0CDA0;
+  --accent-gold-subtle: rgba(200, 169, 110, 0.12);
+  --line-subtle: rgba(26, 24, 22, 0.06);
+  --shadow-card: 0 2px 20px rgba(26, 24, 22, 0.04);
+  --shadow-elevated: 0 8px 40px rgba(26, 24, 22, 0.08);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --font-jp: 'Noto Sans TC', -apple-system, 'SF Pro Text', sans-serif;
+  --font-num: 'Inter', 'Noto Sans TC', sans-serif;
+  --container: 1200px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-jp);
+  background: var(--bg-cream);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* === UTILITY === */
+.container { max-width: var(--container); margin: 0 auto; padding: 0 40px; }
+@media (max-width: 768px) { .container { padding: 0 20px; } }
+
+.section { padding: 100px 0; }
+.section-label {
+  font-family: var(--font-num);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+.section-subtitle {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 600px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent-red);
+  color: #fff;
+  font-family: var(--font-jp);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 16px 36px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  letter-spacing: 0.02em;
+}
+.btn-primary:hover {
+  background: #D60000;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(191, 0, 0, 0.2);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-jp);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 28px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.btn-outline:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: var(--accent-gold-subtle);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-gold);
+  color: #fff;
+  font-family: var(--font-jp);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 32px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.btn-gold:hover {
+  background: #B8964E;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(200, 169, 110, 0.25);
+}
+
+/* === SCROLL ANIMATION === */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s cubic-bezier(0.25, 0.1, 0.15, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* === Floating BG elements === */
+.bg-ornament {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-ornament-1 {
+  top: -200px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(200, 169, 110, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.bg-ornament-2 {
+  bottom: -150px; left: -150px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(191, 0, 0, 0.03) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* =========================
+   NAVIGATION
+   ========================= */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(245, 240, 235, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line-subtle);
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(245, 240, 235, 0.95);
+  box-shadow: 0 1px 20px rgba(0,0,0,0.04);
+}
+
+.nav-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.nav-logo-img {
+  height: 28px;
+}
+.nav-logo-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.nav-logo-dot { color: var(--accent-red); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.3s;
+  letter-spacing: 0.02em;
+}
+.nav-links a:hover { color: var(--text-primary); }
+
+.nav-cta a {
+  font-size: 12px;
+  padding: 8px 20px;
+  background: var(--accent-red);
+  color: #fff !important;
+  border-radius: var(--radius-sm);
+}
+.nav-cta a:hover { background: #D60000 !important; }
+
+/* === Hamburger Menu === */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+  z-index: 1001;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* Mobile Nav Overlay */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-cream);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.mobile-nav.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-nav a {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.mobile-nav a:hover { color: var(--accent-red); }
+.mobile-nav .nav-cta-mob a {
+  display: inline-block;
+  background: var(--accent-red);
+  color: #fff;
+  padding: 12px 36px;
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* =========================
+   HERO
+   ========================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 64px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-warm) 100%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 100px;
+  letter-spacing: 0.08em;
+  margin-bottom: 28px;
+  font-family: var(--font-num);
+}
+
+.hero-title {
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.hero-title .highlight {
+  color: var(--accent-red);
+}
+.hero-title-sub {
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+
+.hero-desc {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.hero-tagline {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 32px;
+  line-height: 1.6;
+  border-left: 3px solid var(--accent-gold);
+  padding-left: 20px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* === HERO VISUAL === */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 500px;
+}
+
+.hero-number {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.hero-number-big {
+  font-family: var(--font-num);
+  font-size: 180px;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--accent-red) 0%, #E83A3A 50%, var(--accent-red-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pulse-number 3s ease-in-out infinite;
+}
+
+@keyframes pulse-number {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.hero-number-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+}
+.hero-number-sublabel {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Decorative circles behind 8% */
+.hero-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.hero-circle-1 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(200, 169, 110, 0.08) 0%, transparent 70%);
+  animation: float 8s ease-in-out infinite;
+}
+.hero-circle-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(191, 0, 0, 0.04) 0%, transparent 70%);
+  animation: float 6s ease-in-out infinite reverse;
+}
+.hero-circle-3 {
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(200, 169, 110, 0.06) 0%, transparent 70%);
+  animation: float 10s ease-in-out infinite 1s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(15px, -15px); }
+  66% { transform: translate(-10px, 10px); }
+}
+
+/* === COUNTDOWN === */
+.countdown-bar {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 28px 0;
+  margin-top: -40px;
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid var(--line-subtle);
+  display: flex;
+  justify-content: center;
+}
+
+.countdown-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.countdown-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-right: 8px;
+}
+
+.countdown-item {
+  text-align: center;
+}
+.countdown-num {
+  font-family: var(--font-num);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1;
+  min-width: 44px;
+}
+.countdown-unit {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.countdown-sep {
+  font-family: var(--font-num);
+  font-size: 24px;
+  color: var(--line-subtle);
+}
+
+/* =========================
+   BENEFITS SECTION
+   ========================= */
+.benefits {
+  background: var(--bg-white);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.benefit-card {
+  padding: 40px 32px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  transition: all 0.4s ease;
+  background: var(--bg-warm);
+  position: relative;
+  overflow: hidden;
+}
+.benefit-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  right: 0; height: 3px;
+  background: var(--accent-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.benefit-card:hover::before { transform: scaleX(1); }
+.benefit-card:hover {
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-4px);
+}
+
+.benefit-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+.benefit-icon.gold { background: var(--accent-gold-subtle); }
+.benefit-icon.red { background: rgba(191, 0, 0, 0.06); }
+.benefit-icon.neutral { background: rgba(107, 101, 96, 0.08); }
+
+.benefit-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.benefit-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* =========================
+   HOW IT WORKS (STEP BY STEP)
+   ========================= */
+.steps {
+  background: var(--bg-warm);
+  position: relative;
+}
+
+.steps-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  position: relative;
+}
+
+/* Connector line between steps */
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 52px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: var(--line-subtle);
+  z-index: 0;
+}
+
+.step-card {
+  text-align: center;
+  padding: 32px 20px;
+  background: var(--bg-white);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+.step-card:hover {
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-4px);
+}
+
+.step-number {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent-gold);
+  position: relative;
+  z-index: 2;
+}
+.step-card.done .step-number { background: var(--accent-red); }
+
+.step-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.step-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* =========================
+   CONDITIONS / DETAILS
+   ========================= */
+.conditions {
+  background: var(--bg-white);
+}
+
+.conditions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.conditions-list {
+  list-style: none;
+  margin-top: 32px;
+}
+.conditions-list li {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-subtle);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.conditions-list li:last-child { border-bottom: none; }
+.conditions-list .check {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 50%;
+  background: var(--accent-gold-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.conditions-right {
+  background: var(--bg-warm);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+}
+
+.coupon-card {
+  text-align: center;
+}
+.coupon-code {
+  display: inline-block;
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 12px 32px;
+  border: 2px dashed var(--accent-red);
+  border-radius: var(--radius-sm);
+  color: var(--accent-red);
+  background: rgba(191, 0, 0, 0.03);
+  margin: 16px 0;
+}
+.coupon-highlight {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 24px 0;
+}
+.coupon-highlight-item {
+  text-align: center;
+}
+.coupon-highlight-item .num {
+  font-family: var(--font-num);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-red);
+  display: block;
+}
+.coupon-highlight-item .label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* =========================
+   LINE BINDING SECTION
+   ========================= */
+.line-bind {
+  background: var(--bg-warm);
+}
+
+.line-bind-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.line-bind-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  position: relative;
+}
+
+.line-phone-frame {
+  width: 220px;
+  height: 420px;
+  background: var(--bg-white);
+  border-radius: 36px;
+  border: 1px solid var(--line-subtle);
+  padding: 12px;
+  box-shadow: var(--shadow-elevated);
+  position: relative;
+  overflow: hidden;
+}
+.line-phone-frame .line-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #06C755 0%, #06C755 80px, #F5F0EB 80px, #F5F0EB 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.line-icon {
+  width: 60px;
+  height: 60px;
+  background: #06C755;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(6, 199, 85, 0.3);
+}
+
+.line-steps {
+  list-style: none;
+  margin-top: 32px;
+}
+.line-steps li {
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line-subtle);
+  align-items: flex-start;
+}
+.line-steps li:last-child { border-bottom: none; }
+
+.line-step-num {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 14px;
+}
+.line-step-num.gold { background: var(--accent-gold-subtle); color: var(--accent-gold); }
+.line-step-num.red { background: rgba(191,0,0,0.06); color: var(--accent-red); }
+
+.line-steps li h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.line-steps li p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.line-cta {
+  margin-top: 32px;
+}
+
+/* =========================
+   PRODUCT CATEGORIES
+   ========================= */
+.categories {
+  background: var(--bg-white);
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.cat-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: var(--bg-warm);
+  border: 1px solid var(--line-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+.cat-card:hover {
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-4px);
+  border-color: var(--accent-gold);
+}
+
+.cat-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+.cat-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.cat-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* =========================
+   CTA BANNER
+   ========================= */
+.cta-banner {
+  background: linear-gradient(135deg, #1A1816 0%, #2C2825 100%);
+  color: #fff;
+  padding: 100px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(200, 169, 110, 0.06) 0%, transparent 50%);
+  animation: rotate-bg 30s linear infinite;
+}
+@keyframes rotate-bg {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cta-banner h2 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+.cta-banner p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 1;
+}
+.cta-banner .btn-primary {
+  position: relative;
+  z-index: 1;
+  font-size: 17px;
+  padding: 18px 48px;
+}
+
+/* =========================
+   TERMS (COLLAPSED)
+   ========================= */
+.terms {
+  background: var(--bg-cream);
+  padding: 60px 0;
+}
+
+.terms-toggle {
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border: none;
+  background: none;
+  font-family: var(--font-jp);
+  transition: color 0.3s;
+}
+.terms-toggle:hover { color: var(--text-secondary); }
+
+.terms-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+.terms-content.open {
+  max-height: 2000px;
+  opacity: 1;
+}
+
+.terms-content ol {
+  list-style: none;
+  margin-top: 16px;
+  counter-reset: term-counter;
+}
+.terms-content ol li {
+  counter-increment: term-counter;
+  padding: 10px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--line-subtle);
+  padding-left: 28px;
+  position: relative;
+}
+.terms-content ol li::before {
+  content: counter(term-counter);
+  position: absolute;
+  left: 0;
+  top: 10px;
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  width: 20px;
+  text-align: right;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+footer {
+  background: var(--bg-dark);
+  color: rgba(255,255,255,0.4);
+  padding: 40px 0;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* =========================
+   TWEAKS PANEL (floating in bottom-right)
+   ========================= */
+.tweaks-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+}
+
+.tweaks-toggle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-white);
+  border: 1px solid var(--line-subtle);
+  box-shadow: var(--shadow-elevated);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.3s;
+  color: var(--text-primary);
+}
+.tweaks-toggle:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transform: scale(1.05);
+}
+
+.tweaks-menu {
+  position: absolute;
+  bottom: 56px;
+  right: 0;
+  background: var(--bg-white);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  min-width: 220px;
+  box-shadow: var(--shadow-elevated);
+  display: none;
+}
+.tweaks-menu.open { display: block; }
+
+.tweaks-menu h4 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.tweak-group {
+  margin-bottom: 16px;
+}
+.tweak-group label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.tweak-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-jp);
+  font-size: 13px;
+  background: var(--bg-warm);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.tweak-group select:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+}
+
+/* Theme variants */
+body.theme-dark {
+  --bg-cream: #1A1816;
+  --bg-white: #22201E;
+  --bg-warm: #2C2825;
+  --text-primary: #F0EBE6;
+  --text-secondary: #B0A8A0;
+  --text-muted: #7A7068;
+  --line-subtle: rgba(240, 235, 230, 0.08);
+}
+body.theme-dark .hero-number-big {
+  background: linear-gradient(135deg, #FF3B3B 0%, #BF0000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+body.theme-dark nav { background: rgba(26, 24, 22, 0.85); }
+body.theme-dark .hamburger span { background: #F0EBE6; }
+body.theme-dark .mobile-nav { background: #1A1816; }
+body.theme-dark .mobile-nav a { color: #F0EBE6; }
+
+/* ==================================================================
+   RESPONSIVE — TABLET & MOBILE
+   ================================================================== */
+
+/* Tablet (≤768px) */
+@media (max-width: 768px) {
+  .section { padding: 60px 0; }
+  .section-title { font-size: 28px; }
+  .section-subtitle { font-size: 15px; }
+
+  /* Nav */
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-nav { display: flex; }
+  .nav-inner { padding: 0 20px; }
+
+  /* Hero */
+  .hero { min-height: auto; padding: 80px 0 40px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; min-height: auto; }
+  .hero-title { font-size: 36px; }
+  .hero-title-sub { font-size: 20px; }
+  .hero-number-big { font-size: 120px; }
+  .hero-visual { min-height: 300px; }
+  .hero-tagline { font-size: 16px; }
+  .hero-badge { font-size: 11px; }
+
+  /* Countdown */
+  .countdown-bar { margin-top: 0; padding: 20px 16px; }
+  .countdown-inner { gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .countdown-num { font-size: 24px; min-width: 32px; }
+  .countdown-label { font-size: 11px; margin-right: 4px; }
+  .countdown-sep { font-size: 18px; }
+
+  /* Benefits */
+  .benefits-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+  .benefit-card { padding: 28px 24px; }
+
+  /* Steps */
+  .steps-header { margin-bottom: 40px; }
+  .steps-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .steps-grid::before { display: none; }
+  .step-card { padding: 24px 16px; }
+
+  /* Conditions */
+  .conditions-grid { grid-template-columns: 1fr; gap: 32px; }
+  .conditions-right { padding: 28px 24px; }
+  .conditions-list li { font-size: 14px; }
+  .coupon-highlight-item .num { font-size: 22px; }
+
+  /* Line binding */
+  .line-bind-grid { grid-template-columns: 1fr; gap: 32px; }
+  .line-bind-visual { min-height: auto; }
+
+  /* Categories */
+  .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 32px; }
+
+  /* CTA */
+  .cta-banner { padding: 60px 20px; }
+  .cta-banner h2 { font-size: 28px; }
+  .cta-banner p { font-size: 14px; }
+  .cta-banner .btn-primary { font-size: 15px; padding: 14px 32px; }
+
+  /* Terms */
+  .terms { padding: 40px 0; }
+  .terms-content ol li { font-size: 12px; padding: 8px 0 8px 24px; }
+
+  /* Footer */
+  footer { padding: 28px 0; font-size: 12px; }
+
+  /* Tweaks */
+  .tweaks-panel { bottom: 16px; right: 16px; }
+  .tweaks-toggle { width: 40px; height: 40px; font-size: 15px; }
+}
+
+/* Phone (≤480px) */
+@media (max-width: 480px) {
+  .section { padding: 40px 0; }
+  .section-title { font-size: 24px; }
+  .section-subtitle { font-size: 14px; }
+
+  /* Hero */
+  .hero-title { font-size: 28px; }
+  .hero-title-sub { font-size: 17px; }
+  .hero-number-big { font-size: 80px; }
+  .hero-visual { min-height: 200px; }
+  .hero-tagline { font-size: 14px; padding-left: 14px; margin-bottom: 24px; }
+  .hero-actions { flex-direction: column; gap: 10px; }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-outline { width: 100%; justify-content: center; }
+  .hero-badge { font-size: 10px; padding: 5px 12px; }
+  .hero-number-label { font-size: 15px; }
+  .hero-number-sublabel { font-size: 12px; }
+
+  /* Countdown */
+  .countdown-bar { padding: 16px 12px; }
+  .countdown-inner { gap: 6px; }
+  .countdown-num { font-size: 20px; min-width: 26px; }
+  .countdown-label { font-size: 10px; }
+  .countdown-sep { font-size: 14px; }
+
+  /* Steps */
+  .steps-grid { grid-template-columns: 1fr; gap: 12px; }
+  .step-card { padding: 20px 16px; }
+  .step-number { width: 44px; height: 44px; font-size: 17px; }
+
+  /* Benefits */
+  .benefit-card { padding: 24px 20px; }
+
+  /* Conditions */
+  .conditions-right { padding: 24px 20px; }
+  .coupon-code { font-size: 16px; padding: 10px 20px; word-break: break-all; }
+  .coupon-highlight { gap: 12px; flex-wrap: wrap; }
+
+  /* Line */
+  .line-phone-frame { width: 180px; height: 340px; border-radius: 28px; padding: 8px; }
+  .line-phone-frame .line-screen { border-radius: 22px; }
+  .line-icon { width: 48px; height: 48px; font-size: 24px; }
+  .line-steps li { gap: 14px; padding: 16px 0; }
+  .line-steps li h4 { font-size: 14px; }
+  .line-steps li p { font-size: 12px; }
+
+  /* Categories */
+  .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 24px; }
+  .cat-card { gap: 8px; }
+  .cat-icon { font-size: 28px; }
+  .cat-name { font-size: 12px; }
+  .cat-desc { font-size: 10px; }
+
+  /* CTA */
+  .cta-banner { padding: 48px 16px; }
+  .cta-banner h2 { font-size: 24px; }
+  .cta-banner .btn-primary { width: 100%; justify-content: center; padding: 14px 24px; }
+
+  /* Terms */
+  .terms { padding: 32px 0; }
+
+  /* Footer */
+  footer { padding: 24px 0; font-size: 11px; }
+
+  /* Tweaks */
+  .tweaks-panel { bottom: 12px; right: 12px; }
+  .tweaks-toggle { width: 36px; height: 36px; font-size: 13px; }
+  .tweaks-menu { right: -10px; min-width: 190px; }
+}
+
+</style>
+</head>
+<body>
+  <!-- BG Ornaments -->
+  <div class="bg-ornament bg-ornament-1"></div>
+  <div class="bg-ornament bg-ornament-2"></div>
+
+  <!-- ====== NAV ====== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-text">MYDAY<span class="nav-logo-dot">．</span>買對</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#benefits">活動優勢</a></li>
+        <li><a href="#steps">參與步驟</a></li>
+        <li><a href="#conditions">活動辦法</a></li>
+        <li><a href="#line">LINE 綁定</a></li>
+        <li><a href="#categories">熱門分類</a></li>
+        <li class="nav-cta"><a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114">立即參加</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="選單">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#benefits" onclick="toggleMobileNav()">活動優勢</a>
+    <a href="#steps" onclick="toggleMobileNav()">參與步驟</a>
+    <a href="#conditions" onclick="toggleMobileNav()">活動辦法</a>
+    <a href="#line" onclick="toggleMobileNav()">LINE 綁定</a>
+    <a href="#categories" onclick="toggleMobileNav()">熱門分類</a>
+    <div class="nav-cta-mob"><a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114" onclick="toggleMobileNav()">立即參加</a></div>
+  </div>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge">✦ Rakuten Japan 火熱進行中</span>
+        <h1 class="hero-title">
+          日本樂天<br>
+          <span class="highlight">火力全開</span>
+        </h1>
+        <p class="hero-title-sub">8% 回饋　無上限　無限次</p>
+        <p class="hero-tagline">「這檔不買真的會後悔，8%回饋全開，想買的都在這時候」</p>
+        <div class="hero-actions">
+          <a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114" class="btn-primary">
+            立即逛逛  →
+          </a>
+          <a href="#steps" class="btn-outline">了解活動辦法</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-number">
+          <div class="hero-number-big">8%</div>
+          <div class="hero-number-label">回饋無上限</div>
+          <div class="hero-number-sublabel">日本樂天 × MYDAY 買對</div>
+        </div>
+        <div class="hero-circle hero-circle-1" style="top: 10%; left: 5%;"></div>
+        <div class="hero-circle hero-circle-2" style="bottom: 15%; right: 10%;"></div>
+        <div class="hero-circle hero-circle-3" style="top: 50%; left: 50%; transform: translate(-50%,-50%);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== COUNTDOWN ====== -->
+  <div class="container">
+    <div class="countdown-bar">
+      <div class="countdown-inner">
+        <span class="countdown-label">⏳ 活動倒數</span>
+        <div class="countdown-item"><div class="countdown-num" id="cd-days">00</div><div class="countdown-unit">天</div></div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-item"><div class="countdown-num" id="cd-hours">00</div><div class="countdown-unit">時</div></div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-item"><div class="countdown-num" id="cd-mins">00</div><div class="countdown-unit">分</div></div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-item"><div class="countdown-num" id="cd-secs">00</div><div class="countdown-unit">秒</div></div>
+        <span style="margin-left:16px;font-size:13px;color:var(--text-muted);font-family:var(--font-num);">2026/5/20 截止</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== BENEFITS ====== -->
+  <section class="section benefits" id="benefits">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">● 三大優勢</div>
+        <h2 class="section-title">為什麼要在現在買？</h2>
+        <p class="section-subtitle">日本樂天年度最強活動，這次錯過就沒有了。</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card reveal reveal-delay-1">
+          <div class="benefit-icon gold">∞</div>
+          <h3>回饋無上限</h3>
+          <p>最高 8% 回饋，不限金額、不限次數。買越多省越多，沒有回饋天花板。</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-2">
+          <div class="benefit-icon red">✓</div>
+          <h3>無限次使用</h3>
+          <p>折價券【樂天重磅8%OFF】可重複勾選，每筆訂單都適用，不限使用次數。</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-3">
+          <div class="benefit-icon neutral">⚡</div>
+          <h3>日本直送</h3>
+          <p>空運進口簡易申報，快速到貨。日本樂天 rakuten.co.jp 全站商品皆可代購。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== HOW IT WORKS ====== -->
+  <section class="section steps" id="steps">
+    <div class="container">
+      <div class="steps-header reveal">
+        <div class="section-label">● 簡單四步驟</div>
+        <h2 class="section-title">如何參與活動</h2>
+        <p class="section-subtitle" style="margin:0 auto;">只需四個步驟，即可享有 8% 回饋無上限優惠</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-number">1</div>
+          <h3>加入 LINE</h3>
+          <p>加入 MYDAY LINE 官方帳號，成為好友</p>
+        </div>
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-number">2</div>
+          <h3>綁定會員</h3>
+          <p>完成會員帳號綁定通知</p>
+        </div>
+        <div class="step-card reveal reveal-delay-3">
+          <div class="step-number">3</div>
+          <h3>日本樂天下單</h3>
+          <p>單筆滿 ¥50,000 日幣以上，選擇空運簡易申報</p>
+        </div>
+        <div class="step-card reveal reveal-delay-4 done">
+          <div class="step-number">✓</div>
+          <h3>享 8% 回饋</h3>
+          <p>勾選折價券【樂天重磅8%OFF】，無限次使用</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONDITIONS ====== -->
+  <section class="section conditions" id="conditions">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">● 活動辦法</div>
+        <h2 class="section-title">活動條件與折價券</h2>
+      </div>
+      <div class="conditions-grid">
+        <div class="reveal reveal-delay-1">
+          <h3 style="font-size:18px;font-weight:600;margin-bottom:8px;">📋 參與條件</h3>
+          <ul class="conditions-list">
+            <li><span class="check">✓</span> 加入 LINE 官方帳號，完成會員帳號綁定</li>
+            <li><span class="check">✓</span> 於 <strong>日本樂天代購</strong> 下單並付款完成</li>
+            <li><span class="check">✓</span> <strong>單筆滿 ¥50,000 日幣</strong> 以上</li>
+            <li><span class="check">✓</span> 須選擇 <strong>空運（進口簡易申報）</strong></li>
+            <li><span class="check" style="color:var(--text-muted);background:transparent;">!</span> 注意：參與本活動訂單無法使用 PAYUNi 支付</li>
+          </ul>
+        </div>
+        <div class="conditions-right reveal reveal-delay-2">
+          <div class="coupon-card">
+            <h3 style="font-size:16px;font-weight:600;margin-bottom:4px;">🎫 折價券代碼</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">結帳時勾選即可使用，無限次數</p>
+            <div class="coupon-code">樂天重磅8%OFF</div>
+            <div class="coupon-highlight">
+              <div class="coupon-highlight-item">
+                <span class="num">8%</span>
+                <span class="label">回饋比例</span>
+              </div>
+              <div class="coupon-highlight-item">
+                <span class="num">∞</span>
+                <span class="label">使用次數</span>
+              </div>
+              <div class="coupon-highlight-item">
+                <span class="num">無</span>
+                <span class="label">金額上限</span>
+              </div>
+            </div>
+            <a href="https://s.myday.com.tw/3uGoU" class="btn-gold" style="width:100%;justify-content:center;">加入 LINE 立即領取</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== LINE BINDING ====== -->
+  <section class="section line-bind" id="line">
+    <div class="container">
+      <div class="line-bind-grid">
+        <div class="line-bind-visual reveal">
+          <div class="line-phone-frame">
+            <div class="line-screen">
+              <div class="line-icon">💬</div>
+              <div style="color:#fff;font-size:14px;font-weight:600;">MYDAY 買對</div>
+              <div style="color:rgba(255,255,255,0.7);font-size:11px;text-align:center;">LINE 好友綁定完成 ✓<br>樂天 8% 回饋已啟用</div>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
+                <span style="background:rgba(255,255,255,0.2);border-radius:4px;padding:4px 10px;font-size:10px;color:#fff;">會員綁定 ✓</span>
+                <span style="background:rgba(255,255,255,0.2);border-radius:4px;padding:4px 10px;font-size:10px;color:#fff;">通知開啟 ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="section-label">● LINE 好友專屬</div>
+          <h2 class="section-title">綁定 LINE 帳號<br>享專屬特惠</h2>
+          <p class="section-subtitle">加入 MYDAY 官方 LINE 並完成會員綁定，立即啟用活動資格。</p>
+          <ul class="line-steps">
+            <li>
+              <div class="line-step-num gold">1</div>
+              <div>
+                <h4>加入 LINE 官方帳號</h4>
+                <p>點擊下方按鈕或掃描 QR Code 加入 MYDAY 官方 LINE</p>
+                <a href="https://s.myday.com.tw/3uGoU" class="btn-gold" style="margin-top:8px;font-size:12px;padding:8px 20px;">加入 LINE</a>
+              </div>
+            </li>
+            <li>
+              <div class="line-step-num red">2</div>
+              <div>
+                <h4>會員帳號綁定</h4>
+                <p>在 LINE 中完成會員帳號綁定通知，即可開通活動權益</p>
+                <a href="https://s.myday.com.tw/Xk9LV" class="btn-outline" style="margin-top:8px;font-size:12px;padding:8px 20px;">前往綁定 →</a>
+              </div>
+            </li>
+          </ul>
+          <p class="line-cta" style="font-size:13px;color:var(--text-secondary);">
+            ✦ 完成以上兩步驟，即可享有【LINE 好友專屬特惠】<br>
+            <a href="https://s.myday.com.tw/3uGoU" style="color:var(--accent-red);">點我查看詳情 →</a> 《加入官方LINE並綁定通知即享專屬特惠》
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PRODUCT CATEGORIES ====== -->
+  <section class="section categories" id="categories">
+    <div class="container">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-label">● 熱門分類</div>
+        <h2 class="section-title">日本樂天代購排行<br>立即逛逛</h2>
+      </div>
+      <div class="categories-grid">
+        <a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114" class="cat-card reveal reveal-delay-1">
+          <div class="cat-icon">⌚</div>
+          <div class="cat-name">精品手錶</div>
+          <div class="cat-desc">SEIKO・CITIZEN・CASIO</div>
+        </a>
+        <a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114" class="cat-card reveal reveal-delay-1">
+          <div class="cat-icon">📸</div>
+          <div class="cat-name">相機攝影</div>
+          <div class="cat-desc">Canon・Nikon・FUJIFILM</div>
+        </a>
+        <a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114" class="cat-card reveal reveal-delay-2">
+          <div class="cat-icon">🎧</div>
+          <div class="cat-name">耳機音響</div>
+          <div class="cat-desc">SONY・BOSE・Audio-Technica</div>
+        </a>
+        <a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114" class="cat-card reveal reveal-delay-2">
+          <div class="cat-icon">🧴</div>
+          <div class="cat-name">美妝保養</div>
+          <div class="cat-desc">SK-II・SHISEIDO・資生堂</div>
+        </a>
+        <a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114" class="cat-card reveal reveal-delay-3">
+          <div class="cat-icon">👟</div>
+          <div class="cat-name">球鞋休閒</div>
+          <div class="cat-desc">Nike・adidas・ASICS・On</div>
+        </a>
+        <a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114" class="cat-card reveal reveal-delay-3">
+          <div class="cat-icon">🎮</div>
+          <div class="cat-name">遊戲電玩</div>
+          <div class="cat-desc">Nintendo Switch・PS5</div>
+        </a>
+        <a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114" class="cat-card reveal reveal-delay-4">
+          <div class="cat-icon">👘</div>
+          <div class="cat-name">日系服飾</div>
+          <div class="cat-desc">UNIQLO・MUJI・BEAMS</div>
+        </a>
+        <a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114" class="cat-card reveal reveal-delay-4">
+          <div class="cat-icon">🏠</div>
+          <div class="cat-name">生活家電</div>
+          <div class="cat-desc">Panasonic・Dyson・BALMUDA</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA BANNER ====== -->
+  <section class="cta-banner">
+    <h2 class="reveal">8% 回饋無上限　無限次使用</h2>
+    <p class="reveal reveal-delay-1">最後倒數中，錯過不再有</p>
+    <a href="https://www.myday.com.tw/a_myday/event/index_in.php?id=114" class="btn-primary reveal reveal-delay-2">
+      立即前往日本樂天逛逛  →
+    </a>
+  </section>
+
+  <!-- ====== TERMS ====== -->
+  <section class="terms" id="terms">
+    <div class="container">
+      <button class="terms-toggle" onclick="toggleTerms()">
+        <span id="terms-icon">▶</span> 活動注意事項（共 12 條）
+      </button>
+      <div class="terms-content" id="terms-content">
+        <ol>
+          <li>資格判定：需加入LINE官方帳號且綁定通知。符合條件者依訂單委託時間判定，日本樂天須以賣家網址 rakuten.co.jp 來判定優惠資格。</li>
+          <li>資格取消：未加入LINE官方帳號且綁定通知者。日本代購若因不可抗力或賣家因素，將取消該訂單優惠資格。訂單優惠資格被取消後，將無法轉移優惠給新成立的訂單。</li>
+          <li>訂單商品若必須以日本郵政、轉運其他運輸業者或當地轉寄，恕無法享有%回饋優惠。</li>
+          <li>訂購過程中，若因會員或賣家確認問題，而導致工作人員無法在活動期間內完成訂購者，則無法享有此優惠。</li>
+          <li>本活動不得與折價券合併使用。詳情請見 MYDAY 折價券使用方法。</li>
+          <li>如本活動因不可抗力之特殊原因無法執行時，主辦單位有權決定取消、終止、修改或暫停本活動。</li>
+          <li>參加活動者必須遵守主辦單位的服務條款、使用規範及其他交易有關之規定，如有違反，即自動喪失參加資格。</li>
+          <li>購買後，如非商品本身瑕疵而要求換貨或取消訂單，將無法享有原優惠時間提供之所有折扣。</li>
+          <li>預付款不足、訂單缺件、票券類商品、賣家議價案件、預購商品、代收、代付、代收代付...等方式，皆不享有此優惠。</li>
+          <li>會員填寫委託代購單時，發生填寫金額錯誤、資料不齊、商品缺貨…等非服務造成之錯誤，將無法享有原優惠時間提供之所有折扣。</li>
+          <li>如有任何因電腦、網路、電話、技術或不可歸責於本公司之事由，而使參加者所寄出或登錄之資料有遲延、遺失、錯誤、無法辨識或毀損之情況，本公司不負任何法律責任，參加者亦不得因此異議。</li>
+          <li>空/海運限定等特殊商品，請購買前務必詳看相關限制與規定。</li>
+        </ol>
+        <p style="margin-top:16px;font-size:12px;color:var(--text-muted);">
+          詳情請見：<a href="https://www.myday.com.tw/a_myday/event/event_help.php?id=114" style="color:var(--accent-red);">MYDAY 折價券使用方法</a> ｜ <a href="https://www.myday.com.tw/a_myday/buy/help_5.php" style="color:var(--accent-red);">特殊商品運輸處理原則</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="container">
+      <p>© 2026 MYDAY 買對代標代購網　｜　日本樂天 Rakuten 代購服務　｜　活動頁面</p>
+    </div>
+  </footer>
+
+  <!-- ====== TWEAKS PANEL ====== -->
+  <div class="tweaks-panel">
+    <div class="tweaks-menu" id="tweaks-menu">
+      <h4>✦ 設計調整</h4>
+      <div class="tweak-group">
+        <label>色彩主題</label>
+        <select onchange="setTheme(this.value)">
+          <option value="light">暖色（預設）</option>
+          <option value="dark">深色模式</option>
+        </select>
+      </div>
+      <div class="tweak-group">
+        <label>動畫效果</label>
+        <select onchange="setAnimation(this.value)">
+          <option value="on">啟用（預設）</option>
+          <option value="off">關閉</option>
+        </select>
+      </div>
+    </div>
+    <button class="tweaks-toggle" onclick="toggleTweaks()" title="調整設計">✦</button>
+  </div>
+
+  <script>
+    // === MOBILE NAV ===
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      const hamburger = document.getElementById('hamburger');
+      nav.classList.toggle('open');
+      hamburger.classList.toggle('active');
+      document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+    }
+
+    // === COUNTDOWN TIMER ===
+    function startCountdown() {
+      const endDate = new Date('2026-05-20T23:59:00').getTime();
+      function update() {
+        const now = new Date().getTime();
+        const diff = endDate - now;
+        if (diff <= 0) {
+          document.getElementById('cd-days').textContent = '00';
+          document.getElementById('cd-hours').textContent = '00';
+          document.getElementById('cd-mins').textContent = '00';
+          document.getElementById('cd-secs').textContent = '00';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+      update();
+      setInterval(update, 1000);
+    }
+    startCountdown();
+
+    // === SCROLL REVEAL ===
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // === NAVBAR SCROLL ===
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 80) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // === TERMS TOGGLE ===
+    function toggleTerms() {
+      const content = document.getElementById('terms-content');
+      const icon = document.getElementById('terms-icon');
+      content.classList.toggle('open');
+      icon.textContent = content.classList.contains('open') ? '▼' : '▶';
+    }
+
+    // === TWEAKS ===
+    function toggleTweaks() {
+      document.getElementById('tweaks-menu').classList.toggle('open');
+    }
+
+    function setTheme(val) {
+      if (val === 'dark') {
+        document.body.classList.add('theme-dark');
+      } else {
+        document.body.classList.remove('theme-dark');
+      }
+      localStorage.setItem('myday-theme', val);
+    }
+
+    function setAnimation(val) {
+      if (val === 'off') {
+        document.querySelectorAll('.reveal').forEach(el => {
+          el.style.transition = 'none';
+          el.classList.add('visible');
+        });
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => {
+          el.style.transition = '';
+        });
+      }
+      localStorage.setItem('myday-animation', val);
+    }
+
+    // Restore saved preferences
+    (function() {
+      const savedTheme = localStorage.getItem('myday-theme');
+      if (savedTheme) { setTheme(savedTheme); document.querySelector('#tweaks-menu select').value = savedTheme; }
+      const savedAnim = localStorage.getItem('myday-animation');
+      if (savedAnim) { setAnimation(savedAnim); }
+    })();
+  </script>
+</body>
+</html>
